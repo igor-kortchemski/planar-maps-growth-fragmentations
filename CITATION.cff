@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Random planar maps & growth-fragmentations: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/planar-maps-growth-fragmentations
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - random planar maps
+  - peeling process
+  - growth-fragmentation
+  - Boltzmann triangulations
+abstract: >-
+  Lean 4 formalization of "Random planar maps & growth-fragmentations" by Jean
+  Bertoin, Nicolas Curien and Igor Kortchemski (Ann. Probab. 46 (2018), no. 1).
+  All 27 numbered results of the paper are stated and proved, with 20 companion
+  statements and the corrections that the report records, and without assuming
+  any result cited by the paper. The main results are the convergence of the
+  perimeters of the cycles at heights in a Boltzmann triangulation to a
+  growth-fragmentation (Theorem 1), the cutting estimate of Theorem 2, the
+  absence of small balls (Corollary 26) and the scaling limit of the height
+  (Corollary 27). The proofs use only the axioms propext, Classical.choice and
+  Quot.sound. Produced with AI assistance; the Lean kernel checks the proofs.
+references:
+  - type: article
+    title: "Random planar maps & growth-fragmentations"
+    authors:
+      - family-names: Bertoin
+        given-names: Jean
+      - family-names: Curien
+        given-names: Nicolas
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Annals of Probability
+    volume: 46
+    issue: "1"
+    year: 2018
+    start: 207
+    end: 260
+    doi: 10.1214/17-AOP1183
+    url: https://doi.org/10.1214/17-AOP1183

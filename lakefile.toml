@@ -1,0 +1,44 @@
+name = "planarMapsGrowthFragmentations"
+version = "0.1.0"
+defaultTargets = ["PlanarMapsGrowthFragmentations"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+# Mathlib v4.35.0
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "bgw"
+git = "https://github.com/igor-kortchemski/random-trees-lean.git"
+# random-trees-lean v1.1.0
+rev = "099711584b85c3fbd80ed0601fe9f370fe074f5f"
+
+[[require]]
+name = "percolationLooptrees"
+git = "https://github.com/igor-kortchemski/percolation-looptrees.git"
+rev = "02f94cff7f342caefcb407fb1f0c53bcdf042eb8"
+
+[[require]]
+name = "self_similar_markov_chains"
+git = "https://github.com/igor-kortchemski/self-similar-markov-chains.git"
+rev = "c9b713cd69849bb387cb3d0ffbec9bbb42d782de"
+
+[[lean_lib]]
+name = "PlanarMapsGrowthFragmentations"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "ChallengeLimit"
+
+[[lean_lib]]
+name = "SolutionLimit"

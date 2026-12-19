@@ -1,0 +1,17 @@
+{
+  "challenge_module": "ChallengeLimit",
+  "solution_module": "SolutionLimit",
+  "theorem_names": [
+    "PlanarMapsGrowthFragmentations.psiDrift",
+    "PlanarMapsGrowthFragmentations.kappaFormula",
+    "PlanarMapsGrowthFragmentations.xiCharacteristicFunction",
+    "PlanarMapsGrowthFragmentations.bertoinLemma3",
+    "PlanarMapsGrowthFragmentations.bertoinCorollary4"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

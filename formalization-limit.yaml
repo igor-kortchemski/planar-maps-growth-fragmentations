@@ -1,0 +1,170 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "Random planar maps & growth-fragmentations"
+  description: >-
+    Facts on the limit process of "Random planar maps & growth-fragmentations"
+    by Jean Bertoin, Nicolas Curien and Igor Kortchemski (Ann. Probab. 46 (2018),
+    no. 1), from the Lean 4 formalization of all its numbered results. This
+    entry compares five statements on the Levy process xi with Laplace exponent
+    Psi(q) = -(8/3)q + integral over [1/2, 1) of (x^q - 1 + q(1-x))
+    (x(1-x))^(-5/2) dx, and on the growth-fragmentation X it drives, of index
+    -1/2. Its drift is Psi'(0) = -8/3 + (8/9)(17 - 6 pi) < 0 (the paper prints
+    6 pi - 18 for 17 - 6 pi). For q > 3/2, kappa(q) = -(8/3)q + integral of
+    (x^q - 1 + q(1-x) + (1-x)^q) nu(dx) = (4 sqrt pi / 3) Gamma(q - 3/2) /
+    Gamma(q - 3), with 1/Gamma(0) = 1/Gamma(-1) = 0, and kappa(q) = +infinity for q <= 3/2, so that {q > 0 :
+    kappa(q) <= 0} = [2, 3] (equation (33)). The characteristic function of xi(t)
+    is exp(t Phi(lambda)) (Levy-Khinchin). For every index and speed of the cell system, every family of independent
+    copies of xi on any probability space, and 2 < q < 3, the expected sum over
+    the cells u of the q-th powers of their initial sizes is Psi(q)/kappa(q),
+    finite, and that of the q-th powers of their suprema is finite, so that almost
+    surely the cell sizes are cube-summable at all times and X is cadlag: Lemma 3 and
+    Corollary 4 of Bertoin, Markovian growth-fragmentation processes (Bernoulli,
+    2017), cited by the paper and proved here for this process. The other 42
+    statements of the formalization, among them Theorems 1 and 2, are compared
+    in a first entry, with comparator.json.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR, math.CO]
+  msc2020: [60J80, 05C80, 60F17, 60G51, 60D05]
+sources:
+  - title: "Random planar maps & growth-fragmentations"
+    authors: [Jean Bertoin, Nicolas Curien, Igor Kortchemski]
+    id: arXiv:1507.02265v2
+    type: paper
+    location: https://arxiv.org/abs/1507.02265v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Ann. Probab. 46 (2018), no. 1, 207-260, doi:10.1214/17-AOP1183, with the
+      same numbering. Igor Kortchemski, a coauthor of the paper, directed the
+      formalization. The paper is not redistributed in this repository and is
+      not covered by the code license.
+  - title: "Markovian growth-fragmentation processes"
+    authors: [Jean Bertoin]
+    id: doi:10.3150/15-BEJ770
+    type: article
+    location: https://doi.org/10.3150/15-BEJ770
+    relationship: background
+    note: >-
+      Bernoulli 23 (2017), no. 2, 1082-1101. Its Lemma 3 and Corollaries 3 and 4,
+      cited by the paper, are proved here for the process of the paper.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      Lake dependency, v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f:
+      Skorokhod space, weak convergence, Levy processes, enumeration of
+      triangulations with a simple boundary. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/percolation-looptrees
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit 02f94cff7f342caefcb407fb1f0c53bcdf042eb8: the UIPT
+      of the sphere and the one-hole peeling. The Challenges do not use it.
+  - id: https://github.com/igor-kortchemski/self-similar-markov-chains
+    relationship: builds-on
+    note: >-
+      Lake dependency, commit c9b713cd69849bb387cb3d0ffbec9bbb42d782de: the
+      invariance principle for self-similar Markov chains, used for Proposition
+      9. The Challenges do not use it.
+status:
+  scope: >-
+    The repository proves 47 theorems: the 27 numbered results of the paper and
+    20 companion statements, with no cited result assumed. This entry compares
+    five of them, listed in comparator-limit.json and restated in
+    ChallengeLimit.lean with Mathlib imports only: the drift of xi, the formula
+    for kappa and its sign, the characteristic function of xi, and Lemma 3 and
+    Corollary 4 of Bertoin (2017) for this process. The other 42 are compared in
+    a first entry, with comparator.json.
+  # The sorries of the Challenges are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PlanarMapsGrowthFragmentations.kappaFormula
+      file: PlanarMapsGrowthFragmentations/Results/KappaFormula.lean
+      comparator_config: comparator-limit.json
+    - declaration: PlanarMapsGrowthFragmentations.bertoinCorollary4
+      file: PlanarMapsGrowthFragmentations/Results/BertoinCorollary4.lean
+      comparator_config: comparator-limit.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0, with Claude, GPT and Kimi models as
+        coding agents and Gemini for one review. Statements were drafted, audited
+        against the paper by independent agents of several model families, read
+        back by agents that had not seen the paper, and approved by the author
+        before proof work, and did not change afterwards. The kernel checked
+        every proof, and independent agents audited the main proofs.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, self-contained, preserving
+        hypotheses, quantifiers and boundary cases; when a printed statement or
+        argument is faulty, record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, a coauthor of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is
+    claimed.
+fidelity:
+  divergences: >-
+    Four printed statements are corrected, as FORMALIZATION_REPORT.md records:
+    the constant of Lemma 10(ii) is 32(3 pi - 7)/9; Proposition 11 is a
+    martingale for the filtration (F_theta_r); the births of Lemma 17 are marked,
+    so that daughters of perimeter 1 count; the supremum of Corollary 26 is over
+    p >= 1. Equation (18), the hypothesis of the law of the locally largest cycle
+    (the algorithm stops only when no hole is left) and the value of Psi'(0)
+    (17 - 6 pi for 6 pi - 18) are corrected as well. Form choices: Theorem 2,
+    Lemma 14 and Propositions 15 and 16 hold for any peeling by layers at each
+    cutoff level; heights are integers, read at the floor of r sqrt(p); Theorem 1
+    also asserts that its limit is well defined; balls in Section 5 are vertex
+    balls of radius floor(r) centred at any vertex; Lemma 25's coupling is a law
+    on pairs, for all large p. Theorem 2, Proposition 23, Lemma 25 and Corollary
+    26 are proved by other routes than the paper's, as the report explains, and
+    results of Bertoin (2017) that the paper cites are proved here.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    Local checks of 20 December 2026, detailed in FORMALIZATION_REPORT.md: for
+    each of comparator.json and comparator-limit.json, comparison of the
+    Challenge with the Solution, permitted axioms, and replay of the Solution by
+    leanchecker and NanoDa; axioms of the 47 theorems. The statements were
+    audited by agents of several model families, read back blind, and approved
+    by the author before the proofs, and have not changed since. The main proofs
+    were audited by independent agents, the others only checked by the kernel.
+alignment:
+  namespace: PlanarMapsGrowthFragmentations
+  statements:
+    - source: 'Equation (19)'
+      lean: PlanarMapsGrowthFragmentations.psiDrift
+      module: PlanarMapsGrowthFragmentations.Statements.Limit
+      status: proved
+      note: 'Drift of xi, corrected value; compared'
+    - source: 'Equation (33)'
+      lean: PlanarMapsGrowthFragmentations.kappaFormula
+      module: PlanarMapsGrowthFragmentations.Statements.Limit
+      status: proved
+      note: 'Formula for kappa and its sign; compared'
+    - source: 'Section 4.1'
+      lean: PlanarMapsGrowthFragmentations.xiCharacteristicFunction
+      module: PlanarMapsGrowthFragmentations.Statements.Limit
+      status: proved
+      note: 'Levy-Khinchin formula for xi; compared'
+    - source: 'Lemma 3 of Bertoin (2017)'
+      lean: PlanarMapsGrowthFragmentations.bertoinLemma3
+      module: PlanarMapsGrowthFragmentations.Statements.Limit
+      status: proved
+      note: 'For 2 < q < 3; compared'
+    - source: 'Corollary 4 of Bertoin (2017)'
+      lean: PlanarMapsGrowthFragmentations.bertoinCorollary4
+      module: PlanarMapsGrowthFragmentations.Statements.Limit
+      status: proved
+      note: 'For 2 < q < 3; compared'
+acknowledgements: >-
+  Lean, Mathlib, random-trees-lean, percolation-looptrees and
+  self-similar-markov-chains.

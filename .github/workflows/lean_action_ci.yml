@@ -1,0 +1,70 @@
+name: Lean build and axiom check
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
+      - name: Free disk space
+        uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: true
+          swap-storage: false
+          tool-cache: false
+      - uses: leanprover/lean-action@bd5cb0b830eda614ce3fc186d8429b9409b16c47
+        with:
+          build: 'true'
+          use-mathlib-cache: 'true'
+          test: 'false'
+          lint: 'false'
+      - name: Build the library and the Solution with warnings as errors
+        run: lake build --wfail PlanarMapsGrowthFragmentations Solution SolutionLimit
+      - name: Elaborate the Challenges (their sorries are deliberate holes)
+        run: lake build Challenge ChallengeLimit
+      - name: Check the axioms of the 47 theorems
+        run: |
+          set -euo pipefail
+          names="
+            enumeration partitionFunction boltzmannProbability uiptExists uiptUnique proposition3
+            corollary4 fillingsAtStoppingTime proposition5 proposition6 proposition7 corollary8
+            locallyLargestChain lemma10 layersExist ballEqLayers proposition11 lemma14 proposition15
+            proposition16 theorem2 existsCellSystem cellRegularity fixedTimeSummability lemma20
+            finiteExtinction proposition9 existsLargestCycleChain lemma13 proposition12 lemma17
+            existsMarkedDriving corollary18 corollary19 lemma21 lemma22 theorem1 corollary27
+            proposition23 lemma24 lemma25 corollary26 psiDrift kappaFormula xiCharacteristicFunction
+            bertoinLemma3 bertoinCorollary4
+            "
+          {
+            echo 'import PlanarMapsGrowthFragmentations'
+            for n in $names; do echo "#print axioms PlanarMapsGrowthFragmentations.$n"; done
+          } > "$RUNNER_TEMP/Axioms.lean"
+          lake env lean "$RUNNER_TEMP/Axioms.lean" 2>&1 | tee "$RUNNER_TEMP/axioms.log"
+          python3 -I - "$RUNNER_TEMP/axioms.log" 47 <<'EOF'
+          import re
+          import sys
+
+          text = open(sys.argv[1], encoding="utf-8").read()
+          expected = int(sys.argv[2])
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          found = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", text)
+          found += [(n, "") for n in re.findall(r"'([^']+)' does not depend on any axioms", text)]
+          bad = [n for n, axs in found if not {a.strip() for a in axs.split(",") if a.strip()} <= allowed]
+          if bad or len(found) != expected:
+              sys.exit(f"axiom check failed: {len(found)} of {expected} declarations reported; outside {sorted(allowed)}: {bad}")
+          print(f"{expected} declarations use only {sorted(allowed)}")
+          EOF
+
+# This workflow builds and checks axioms; it is not a Comparator run or a Palomar preflight.

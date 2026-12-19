@@ -1,0 +1,36 @@
+/-
+Copyright (c) 2026 Igor Kortchemski. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Igor Kortchemski
+-/
+module
+
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Additive
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Approximation
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Assembly
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13BoundaryLimit
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Conditional
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Convergence
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13DiscreteError
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Mesh
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13LayersBound
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Occupation
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13PerimeterDrift
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13PerimeterLaw
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Martingale
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Variance
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Orthogonality
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13EntranceMeasurable
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13RationalMapping
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13RootEvents
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13RootBlocks
+public import PlanarMapsGrowthFragmentations.Proofs.Lemma13Reduction
+
+/-!
+# Proof of Lemma 13: auxiliary results
+-/
+
+@[expose] public section
+
+namespace PlanarMapsGrowthFragmentations
+end PlanarMapsGrowthFragmentations
