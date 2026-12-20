@@ -32,13 +32,13 @@ rev = "c9b713cd69849bb387cb3d0ffbec9bbb42d782de"
 name = "PlanarMapsGrowthFragmentations"
 
 [[lean_lib]]
-name = "Challenge"
+name = "PlanarMapsChallenge"
 
 [[lean_lib]]
-name = "Solution"
+name = "PlanarMapsSolution"
 
 [[lean_lib]]
-name = "ChallengeLimit"
+name = "PlanarMapsChallengeLimit"
 
 [[lean_lib]]
-name = "SolutionLimit"
+name = "PlanarMapsSolutionLimit"

@@ -6,8 +6,8 @@ Authors: Igor Kortchemski
 module
 public import PlanarMapsGrowthFragmentations
 /-!
-# SolutionLimit: limit-process entry
+# PlanarMapsSolutionLimit: limit-process entry
 
-The comparator configuration selects the library results corresponding to `ChallengeLimit.lean`.
+The comparator configuration selects the library results corresponding to `PlanarMapsChallengeLimit.lean`.
 This module does not import the Challenge.
 -/

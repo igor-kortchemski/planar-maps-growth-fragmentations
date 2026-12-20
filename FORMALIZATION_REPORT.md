@@ -24,8 +24,8 @@ Notation is that of the paper.
 The statements are in `PlanarMapsGrowthFragmentations/Statements/`, in `Discrete`, `Limit`,
 `Scaling` or `StageB`. Each is a proposition `Name : Prop`, and the theorem `name : Name`, with a
 lowercase initial, is in `PlanarMapsGrowthFragmentations/Results/`. All 47 are proved. "Entry" says
-which Challenge states the result: 1 for [Challenge.lean](Challenge.lean), 2 for
-[ChallengeLimit.lean](ChallengeLimit.lean).
+which Challenge states the result: 1 for [PlanarMapsChallenge.lean](PlanarMapsChallenge.lean), 2 for
+[PlanarMapsChallengeLimit.lean](PlanarMapsChallengeLimit.lean).
 
 | Paper | Lean | File | Entry | Notes |
 | --- | --- | --- | --- | --- |
@@ -173,18 +173,18 @@ None of them is imported by the Challenges.
 
 The [Challenges](#result-correspondence) restate the compared results and every definition they use,
 importing only Mathlib. Their `sorry`s are deliberate, since a Challenge only states.
-`Challenge.lean` (entry 1, 42 results, 970 lines) also declares, with deliberate holes, two lemmas
+`PlanarMapsChallenge.lean` (entry 1, 42 results, 970 lines) also declares, with deliberate holes, two lemmas
 that Lean generates automatically inside the definitions of the peeling filtration and of
 Proposition 3: `PeelingAlgorithm.filtration._proof_2` and `Proposition3._proof_2`. They are listed in
 [comparator.json](comparator.json), so that the comparison checks that their statements agree with
-those of the development, where they are proved. `ChallengeLimit.lean` (entry 2, five results)
+those of the development, where they are proved. `PlanarMapsChallengeLimit.lean` (entry 2, five results)
 covers the facts on the limit process. They are split off because one Challenge holding both would
 exceed the size limit of the Palomar registry.
 
 Checks of 20 December 2026, on the sources of the first commit:
 
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration. The declarations of
-  [comparator.json](comparator.json) (44) and of [comparator-limit.json](comparator-limit.json) (5)
+  [comparator.json](comparator.json) (44) and of [limit/comparator.json](limit/comparator.json) (5)
   match the Solution, together with every constant they reach, and use only the permitted axioms.
   The Solution replays in `leanchecker` and NanoDa.
 - **Clean build:** in a fresh clone, with the commands of the [README](README.md#verify), the strict

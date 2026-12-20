@@ -1,6 +1,6 @@
 {
-  "challenge_module": "Challenge",
-  "solution_module": "Solution",
+  "challenge_module": "PlanarMapsChallenge",
+  "solution_module": "PlanarMapsSolution",
   "theorem_names": [
     "PlanarMapsGrowthFragmentations.enumeration",
     "PlanarMapsGrowthFragmentations.partitionFunction",

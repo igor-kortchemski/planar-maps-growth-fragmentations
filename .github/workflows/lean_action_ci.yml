@@ -31,9 +31,9 @@ jobs:
           test: 'false'
           lint: 'false'
       - name: Build the library and the Solution with warnings as errors
-        run: lake build --wfail PlanarMapsGrowthFragmentations Solution SolutionLimit
+        run: lake build --wfail PlanarMapsGrowthFragmentations PlanarMapsSolution PlanarMapsSolutionLimit
       - name: Elaborate the Challenges (their sorries are deliberate holes)
-        run: lake build Challenge ChallengeLimit
+        run: lake build PlanarMapsChallenge PlanarMapsChallengeLimit
       - name: Check the axioms of the 47 theorems
         run: |
           set -euo pipefail

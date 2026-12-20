@@ -25,7 +25,7 @@ public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Topology.Order.Cadlag
 public import Mathlib.Topology.Order.LeftRightLim
 /-!
-# ChallengeLimit: limit-process entry
+# PlanarMapsChallengeLimit: limit-process entry
 -/
 @[expose] public section
 set_option autoImplicit false

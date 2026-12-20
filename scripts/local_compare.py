@@ -4,7 +4,7 @@
 Usage: python3 -I scripts/local_compare.py OUTPUT [--config CONFIG] [--reuse-solution PREVIOUS_OUTPUT]
 The default CONFIG is comparator.json; its modules select the build and exports.
 Reuse requires identical recorded proof sources, configuration and toolchain;
-only Challenge.lean may have changed. Comparison and kernel replay run afresh.
+only PlanarMapsChallenge.lean may have changed. Comparison and kernel replay run afresh.
 This does not dispatch CI, publish, submit, or produce an official Palomar report.
 """
 import hashlib

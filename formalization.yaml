@@ -7,7 +7,7 @@ project:
     growth-fragmentations" by Jean Bertoin, Nicolas Curien and Igor Kortchemski
     (Ann. Probab. 46 (2018), no. 1), self-contained, with 20 companion
     statements. This entry compares 42 of the 47 statements; the five facts on
-    the limit process form a second entry, with comparator-limit.json. A
+    the limit process form a second entry, with limit/comparator.json. A
     Boltzmann triangulation T of the p-gon (type I, critical weight
     1/(12 sqrt 3)) is explored by peeling by layers. Theorem 1: under the
     Boltzmann law, the ranked perimeters of the cycles of the ball of radius
@@ -83,7 +83,7 @@ status:
     10, 13, 14, 17, 20, 21, 22, 24 and 25, Corollaries 4, 8, 18, 19, 26 and 27)
     and 20 companion statements, with no cited result assumed. This entry
     compares 42 of them, listed in comparator.json and restated in
-    Challenge.lean with Mathlib imports only: the 27 numbered results and 15
+    PlanarMapsChallenge.lean with Mathlib imports only: the 27 numbered results and 15
     companion statements. The five facts on the limit process are compared in a
     second entry. Outside the scope are Conjecture 1, the remarks and Section
     5.4.
@@ -144,7 +144,7 @@ review:
   status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
   notes: >-
     Local checks of 20 December 2026, detailed in FORMALIZATION_REPORT.md: for
-    each of comparator.json and comparator-limit.json, comparison of the
+    each of comparator.json and limit/comparator.json, comparison of the
     Challenge with the Solution, permitted axioms, and replay of the Solution by
     leanchecker and NanoDa; axioms of the 47 theorems. The statements were
     audited by agents of several model families, read back blind, and approved

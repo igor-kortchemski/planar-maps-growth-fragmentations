@@ -8,6 +8,6 @@ public import PlanarMapsGrowthFragmentations
 /-!
 # Solution: main entry
 
-The comparator configuration selects the library results corresponding to `Challenge.lean`.
+The comparator configuration selects the library results corresponding to `PlanarMapsChallenge.lean`.
 This module does not import the Challenge.
 -/

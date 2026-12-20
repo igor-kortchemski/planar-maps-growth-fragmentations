@@ -13,7 +13,7 @@ Bertoin, Nicolas Curien and Igor Kortchemski, *Annals of Probability* 46 (2018),
 are stated in Lean and proved, together with 20 companion statements. Four printed statements are
 corrected ([below](#main-results)). No result cited by the paper is assumed. The proofs use only
 the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` outside the Challenges.**
-Links: [statements](Challenge.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
+Links: [statements](PlanarMapsChallenge.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
 [verification](#verify).
 
 ## Main results
@@ -61,8 +61,8 @@ is proved by discrete estimates on the peeling, without the Brownian map. Lemma 
 Corollary 26 have new proofs. The report [describes them](FORMALIZATION_REPORT.md#proofs-and-their-relation-to-the-paper).
 
 **Compared statements.** Two files restate the results with Mathlib alone, including every
-definition they use. [Challenge.lean](Challenge.lean) states the 27 numbered results and 15
-companion statements. [ChallengeLimit.lean](ChallengeLimit.lean) states five facts on the limit
+definition they use. [PlanarMapsChallenge.lean](PlanarMapsChallenge.lean) states the 27 numbered results and 15
+companion statements. [PlanarMapsChallengeLimit.lean](PlanarMapsChallengeLimit.lean) states five facts on the limit
 process. A local version of the check of Lean's Comparator has verified that the theorems proved here are exactly
 these.
 
@@ -70,9 +70,9 @@ Not formalized: Conjecture 1, the remarks, and Section 5.4 (universality).
 
 ## Where to start
 
-- [Challenge.lean](Challenge.lean) and [ChallengeLimit.lean](ChallengeLimit.lean): the statements
+- [PlanarMapsChallenge.lean](PlanarMapsChallenge.lean) and [PlanarMapsChallengeLimit.lean](PlanarMapsChallengeLimit.lean): the statements
   with all their definitions, importing only Mathlib. Their `sorry`s are deliberate, since these
-  files only state; [Solution.lean](Solution.lean) and [SolutionLimit.lean](SolutionLimit.lean)
+  files only state; [PlanarMapsSolution.lean](PlanarMapsSolution.lean) and [PlanarMapsSolutionLimit.lean](PlanarMapsSolutionLimit.lean)
   export the proved declarations for the comparison.
 - [Defs/](PlanarMapsGrowthFragmentations/Defs): maps, triangulations with holes, the peeling, cell
   systems and the Skorokhod space.
@@ -96,8 +96,8 @@ pins are locked in [lake-manifest.json](lake-manifest.json). Install Lean with t
 git clone https://github.com/igor-kortchemski/planar-maps-growth-fragmentations.git
 cd planar-maps-growth-fragmentations
 lake exe cache get
-lake build --wfail PlanarMapsGrowthFragmentations Solution SolutionLimit
-lake build Challenge ChallengeLimit
+lake build --wfail PlanarMapsGrowthFragmentations PlanarMapsSolution PlanarMapsSolutionLimit
+lake build PlanarMapsChallenge PlanarMapsChallengeLimit
 ```
 
 Do not run `lake update`. In VS Code, open the cloned folder itself. The full build has about 5,300
@@ -105,7 +105,7 @@ jobs.
 
 To compare a Challenge with its Solution, run
 `python3 -I scripts/local_compare.py ../compare-out` from the clone, adding
-`--config comparator-limit.json` for the second entry. The output folder must lie outside the clone
+`--config limit/comparator.json` for the second entry. The output folder must lie outside the clone
 and be new or empty. The script checks three things:
 - the declarations of the configuration match, with every constant they reach;
 - they use only the permitted axioms;

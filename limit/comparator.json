@@ -1,6 +1,6 @@
 {
-  "challenge_module": "ChallengeLimit",
-  "solution_module": "SolutionLimit",
+  "challenge_module": "PlanarMapsChallengeLimit",
+  "solution_module": "PlanarMapsSolutionLimit",
   "theorem_names": [
     "PlanarMapsGrowthFragmentations.psiDrift",
     "PlanarMapsGrowthFragmentations.kappaFormula",

@@ -3,7 +3,7 @@ name: Palomar full mechanical preflight
 # Manual dispatch only. Runs Palomar's official verifier (mode: full) on this commit.
 # It does not submit or register a result; inspect its mechanical report afterwards.
 # Two entries: comparator.json with formalization.yaml (main), and
-# comparator-limit.json with formalization-limit.yaml (limit process).
+# limit/comparator.json with limit/formalization.yaml (limit process).
 on:
   workflow_dispatch:
     inputs:
@@ -38,7 +38,7 @@ jobs:
       options: >-
         ${{ format(
           '{{"comparator_config_path":{0},"formalization_metadata_path":{1},"authorization_relationship":{2}}}',
-          toJSON(inputs.entry == 'limit' && 'comparator-limit.json' || 'comparator.json'),
-          toJSON(inputs.entry == 'limit' && 'formalization-limit.yaml' || 'formalization.yaml'),
+          toJSON(inputs.entry == 'limit' && 'limit/comparator.json' || 'comparator.json'),
+          toJSON(inputs.entry == 'limit' && 'limit/formalization.yaml' || 'formalization.yaml'),
           toJSON(inputs.authorization_relationship)
         ) }}

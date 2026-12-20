@@ -75,8 +75,8 @@ status:
   scope: >-
     The repository proves 47 theorems: the 27 numbered results of the paper and
     20 companion statements, with no cited result assumed. This entry compares
-    five of them, listed in comparator-limit.json and restated in
-    ChallengeLimit.lean with Mathlib imports only: the drift of xi, the formula
+    five of them, listed in limit/comparator.json and restated in
+    PlanarMapsChallengeLimit.lean with Mathlib imports only: the drift of xi, the formula
     for kappa and its sign, the characteristic function of xi, and Lemma 3 and
     Corollary 4 of Bertoin (2017) for this process. The other 42 are compared in
     a first entry, with comparator.json.
@@ -87,10 +87,10 @@ status:
   main_results:
     - declaration: PlanarMapsGrowthFragmentations.kappaFormula
       file: PlanarMapsGrowthFragmentations/Results/KappaFormula.lean
-      comparator_config: comparator-limit.json
+      comparator_config: limit/comparator.json
     - declaration: PlanarMapsGrowthFragmentations.bertoinCorollary4
       file: PlanarMapsGrowthFragmentations/Results/BertoinCorollary4.lean
-      comparator_config: comparator-limit.json
+      comparator_config: limit/comparator.json
 automation:
   methods:
     - method: agent
@@ -131,7 +131,7 @@ review:
   status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
   notes: >-
     Local checks of 20 December 2026, detailed in FORMALIZATION_REPORT.md: for
-    each of comparator.json and comparator-limit.json, comparison of the
+    each of comparator.json and limit/comparator.json, comparison of the
     Challenge with the Solution, permitted axioms, and replay of the Solution by
     leanchecker and NanoDa; axioms of the 47 theorems. The statements were
     audited by agents of several model families, read back blind, and approved
