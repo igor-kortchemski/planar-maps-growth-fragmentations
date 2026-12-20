@@ -181,7 +181,7 @@ those of the development, where they are proved. `PlanarMapsChallengeLimit.lean`
 covers the facts on the limit process. They are split off because one Challenge holding both would
 exceed the size limit of the Palomar registry.
 
-Checks of 20 December 2026, on the sources of the first commit:
+Checks of 20 December 2026, on commit `38023fa` (later commits change documentation only):
 
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration. The declarations of
   [comparator.json](comparator.json) (44) and of [limit/comparator.json](limit/comparator.json) (5)
@@ -193,3 +193,10 @@ Checks of 20 December 2026, on the sources of the first commit:
   no `sorry` outside the Challenges. The
   axioms were printed in the fresh clone.
 - **Anchors:** every selected name has a declaration line of its own in its Challenge.
+- **CI:** the [workflow](.github/workflows/lean_action_ci.yml) passed on
+  [`38023fa`](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559828199).
+- **Palomar preflight:** the full mechanical preflight of Palomar's official verifier (pipeline
+  `c18d9ea8e9c24a9e334bc0e6c0900b241162ea92`), run by the maintainer, passed on `38023fa` for
+  [entry 1](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559842453) and [entry 2](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559845397), with the kernel checkers con-ron and
+  NanoDa. This is the submitter's check, distinct from Palomar's own verification of a submitted
+  commit.

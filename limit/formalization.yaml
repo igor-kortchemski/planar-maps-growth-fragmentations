@@ -130,13 +130,17 @@ fidelity:
 review:
   status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
   notes: >-
-    Local checks of 20 December 2026, detailed in FORMALIZATION_REPORT.md: for
+    Local checks of 20 December 2026 on commit 38023fa, detailed in
+    FORMALIZATION_REPORT.md: for
     each of comparator.json and limit/comparator.json, comparison of the
     Challenge with the Solution, permitted axioms, and replay of the Solution by
     leanchecker and NanoDa; axioms of the 47 theorems. The statements were
     audited by agents of several model families, read back blind, and approved
     by the author before the proofs, and have not changed since. The main proofs
     were audited by independent agents, the others only checked by the kernel.
+    On the same day, the CI and the full mechanical Palomar preflight of both
+    entries, run by the maintainer, passed on commit 38023fa; later commits change
+    documentation only.
 alignment:
   namespace: PlanarMapsGrowthFragmentations
   statements:

@@ -3,7 +3,10 @@
 [![CI](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
 The CI badge shows the build of the current `main`: a strict build, the two Challenges, and the
-axioms of the 47 theorems. The local Comparator results are in the
+axioms of the 47 theorems. On 20 December 2026, the full preflight of
+[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, passed on commit
+`38023fa` for both entries: [main](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559842453) and [limit process](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559845397).
+Later commits change documentation only. Details are in the
 [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *Random planar maps & growth-fragmentations* by Jean
