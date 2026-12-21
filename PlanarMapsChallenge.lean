@@ -705,20 +705,20 @@ def Proposition15 : Prop :=
           (p : ℝ≥0∞) ^ 3})
       (𝓝[>] 0) (𝓝 0)
 /-- Proposition 15: lost-cycle mass. -/ theorem proposition15 : Proposition15 := by sorry
-/-- **Proposition 16.** For every `δ > 0`, as `ε → 0`, uniformly in `p ≥ 1`, the … -/
+/-- **Proposition 16.** The largest number of inner vertices in a hole filling, divided by `p²`, tends to zero in probability as `ε → 0`, uniformly in `p ≥ 1`. -/
 def Proposition16 : Prop :=
   ∀ A : ℝ → PeelingAlgorithm, (∀ c, (A c).IsLayersFrozenBelow c) → ∀ δ : ℝ, 0 < δ →
     Tendsto (fun ε : ℝ => ⨆ (p : ℕ) (_ : 1 ≤ p), boltzmann p {T | ENNReal.ofReal δ <
         ⨆ c ∈ ((A (ε * p)).final T).holes, (T.volumeInside c : ℝ≥0∞) / (p : ℝ≥0∞) ^ 2})
       (𝓝[>] 0) (𝓝 0)
-/-- Proposition 16: Hausdorff distance. -/ theorem proposition16 : Proposition16 := by sorry
+/-- Proposition 16 (maximum volume/p²). -/ theorem proposition16 : Proposition16 := by sorry
 /-- **Theorem 2.** For every `δ > 0`, as `ε → 0`, uniformly in `p ≥ 1`, the … -/
 def Theorem2 : Prop :=
   ∀ A : ℝ → PeelingAlgorithm, (∀ c, (A c).IsLayersFrozenBelow c) → ∀ δ : ℝ, 0 < δ →
     Tendsto (fun ε : ℝ => ⨆ (p : ℕ) (_ : 1 ≤ p), boltzmann p {T | ENNReal.ofReal (δ * √p) ≤
         (T.hausdorffDist univ ((A (ε * p)).final T).vertices : ℝ≥0∞)})
       (𝓝[>] 0) (𝓝 0)
-/-- Theorem 2: scaling of peeling. -/ theorem theorem2 : Theorem2 := by sorry
+/-- Theorem 2 (Hausdorff distance) -/ theorem theorem2 : Theorem2 := by sorry
 end Discrete
 section Limit
 theorem KappaFormula._proof_1 : (1 + 1).AtLeastTwo := Nat.instAtLeastTwoHAddOfNat 1

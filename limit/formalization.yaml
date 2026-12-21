@@ -5,8 +5,9 @@ project:
   description: >-
     Facts on the limit process of "Random planar maps & growth-fragmentations"
     by Jean Bertoin, Nicolas Curien and Igor Kortchemski (Ann. Probab. 46 (2018),
-    no. 1), from the Lean 4 formalization of all its numbered results. This
-    entry compares five statements on the Levy process xi with Laplace exponent
+    no. 1), from the Lean 4 formalization of all its numbered results. The
+    Lean kernel checks the proofs with pinned dependencies. This entry
+    compares five statements on the Levy process xi with Laplace exponent
     Psi(q) = -(8/3)q + integral over [1/2, 1) of (x^q - 1 + q(1-x))
     (x(1-x))^(-5/2) dx, and on the growth-fragmentation X it drives, of index
     -1/2. Its drift is Psi'(0) = -8/3 + (8/9)(17 - 6 pi) < 0 (the paper prints
@@ -49,10 +50,11 @@ sources:
     id: doi:10.3150/15-BEJ770
     type: article
     location: https://doi.org/10.3150/15-BEJ770
-    relationship: background
+    relationship: formalizes
     note: >-
-      Bernoulli 23 (2017), no. 2, 1082-1101. Its Lemma 3 and Corollaries 3 and 4,
-      cited by the paper, are proved here for the process of the paper.
+      Bernoulli 23 (2017), no. 2, 1082-1101. For the growth-fragmentation of
+      Bertoin, Curien and Kortchemski, this entry compares Lemma 3 and
+      Corollary 4. The main entry compares Corollary 3 (finiteExtinction).
 related_formalizations:
   - id: https://github.com/igor-kortchemski/random-trees-lean
     relationship: builds-on
@@ -74,12 +76,14 @@ related_formalizations:
 status:
   scope: >-
     The repository proves 47 theorems: the 27 numbered results of the paper and
-    20 companion statements, with no cited result assumed. This entry compares
-    five of them, listed in limit/comparator.json and restated in
+    20 companion statements. The Lean kernel checks all 47 proofs with
+    pinned dependencies. In the main entry, Proposition 9 uses the invariance
+    principle proved in self-similar-markov-chains. This entry compares five
+    statements listed in limit/comparator.json and restated in
     PlanarMapsChallengeLimit.lean with Mathlib imports only: the drift of xi, the formula
     for kappa and its sign, the characteristic function of xi, and Lemma 3 and
-    Corollary 4 of Bertoin (2017) for this process. The other 42 are compared in
-    a first entry, with comparator.json.
+    Corollary 4 of Bertoin (2017), proved here for this process. The main
+    entry compares the other 42 statements with comparator.json.
   # The sorries of the Challenges are deliberate and are not counted here.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -139,8 +143,8 @@ review:
     by the author before the proofs, and have not changed since. The main proofs
     were audited by independent agents, the others only checked by the kernel.
     On the same day, the CI and the full mechanical Palomar preflight of both
-    entries, run by the maintainer, passed on commit 38023fa; later commits change
-    documentation only.
+    entries, run by the maintainer, passed on commit 38023fa. The statements
+    and proofs remain unchanged.
 alignment:
   namespace: PlanarMapsGrowthFragmentations
   statements:

@@ -5,9 +5,12 @@ project:
   description: >-
     Lean 4 formalization of the 27 numbered results of "Random planar maps &
     growth-fragmentations" by Jean Bertoin, Nicolas Curien and Igor Kortchemski
-    (Ann. Probab. 46 (2018), no. 1), self-contained, with 20 companion
-    statements. This entry compares 42 of the 47 statements; the five facts on
-    the limit process form a second entry, with limit/comparator.json. A
+    (Ann. Probab. 46 (2018), no. 1), with 20 companion statements. The Lean
+    kernel checks the proofs with pinned dependencies. Proposition 9 uses the
+    invariance principle proved in self-similar-markov-chains. This repository
+    proves Corollary 3 of Bertoin (2017) for the growth-fragmentation studied
+    here. This entry compares 42 of the 47 statements. The five facts on the
+    limit process form a second entry, with limit/comparator.json. A
     Boltzmann triangulation T of the p-gon (type I, critical weight
     1/(12 sqrt 3)) is explored by peeling by layers. Theorem 1: under the
     Boltzmann law, the ranked perimeters of the cycles of the ball of radius
@@ -54,10 +57,11 @@ sources:
     id: doi:10.3150/15-BEJ770
     type: article
     location: https://doi.org/10.3150/15-BEJ770
-    relationship: background
+    relationship: formalizes
     note: >-
-      Bernoulli 23 (2017), no. 2, 1082-1101. Its Lemma 3 and Corollaries 3 and 4,
-      cited by the paper, are proved here for the process of the paper.
+      Bernoulli 23 (2017), no. 2, 1082-1101. For the growth-fragmentation of
+      Bertoin, Curien and Kortchemski, this entry compares Corollary 3
+      (finiteExtinction). The limit entry compares Lemma 3 and Corollary 4.
 related_formalizations:
   - id: https://github.com/igor-kortchemski/random-trees-lean
     relationship: builds-on
@@ -81,12 +85,15 @@ status:
     The repository proves 47 theorems: the 27 numbered results of the paper
     (Theorems 1 and 2, Propositions 3, 5, 6, 7, 9, 11, 12, 15, 16 and 23, Lemmas
     10, 13, 14, 17, 20, 21, 22, 24 and 25, Corollaries 4, 8, 18, 19, 26 and 27)
-    and 20 companion statements, with no cited result assumed. This entry
-    compares 42 of them, listed in comparator.json and restated in
-    PlanarMapsChallenge.lean with Mathlib imports only: the 27 numbered results and 15
-    companion statements. The five facts on the limit process are compared in a
-    second entry. Outside the scope are Conjecture 1, the remarks and Section
-    5.4.
+    and 20 companion statements. The Lean kernel checks all 47 proofs with
+    pinned dependencies. This repository proves Lemma 3 and Corollaries 3
+    and 4 of Bertoin (2017) for this process. The pinned dependency
+    self-similar-markov-chains supplies the invariance principle used in
+    Proposition 9. This entry compares the 27 numbered results and 15 companion
+    statements. They are listed in comparator.json and restated in
+    PlanarMapsChallenge.lean with Mathlib imports only. A second entry compares
+    the five facts on the limit process. Conjecture 1, the remarks and Section
+    5.4 are outside the scope.
   # The sorries of the Challenges are deliberate and are not counted here.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -152,8 +159,8 @@ review:
     by the author before the proofs, and have not changed since. The main proofs
     were audited by independent agents, the others only checked by the kernel.
     On the same day, the CI and the full mechanical Palomar preflight of both
-    entries, run by the maintainer, passed on commit 38023fa; later commits change
-    documentation only.
+    entries, run by the maintainer, passed on commit 38023fa. The statements
+    and proofs remain unchanged.
 alignment:
   namespace: PlanarMapsGrowthFragmentations
   statements:

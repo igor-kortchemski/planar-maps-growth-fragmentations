@@ -6,7 +6,7 @@ The CI badge shows the build of the current `main`: a strict build, the two Chal
 axioms of the 47 theorems. On 20 December 2026, the full preflight of
 [Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, passed on commit
 `38023fa` for both entries: [main](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559842453) and [limit process](https://github.com/igor-kortchemski/planar-maps-growth-fragmentations/actions/runs/50559845397).
-Later commits change documentation only. Details are in the
+The statements and proofs are unchanged since that commit. Details are in the
 [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *Random planar maps & growth-fragmentations* by Jean
@@ -14,8 +14,14 @@ Bertoin, Nicolas Curien and Igor Kortchemski, *Annals of Probability* 46 (2018),
 [doi:10.1214/17-AOP1183](https://doi.org/10.1214/17-AOP1183)
 ([arXiv:1507.02265v2](https://arxiv.org/abs/1507.02265v2)). **All 27 numbered results of the paper
 are stated in Lean and proved, together with 20 companion statements. Four printed statements are
-corrected ([below](#main-results)). No result cited by the paper is assumed. The proofs use only
-the axioms `propext`, `Classical.choice` and `Quot.sound`, with no `sorry` outside the Challenges.**
+corrected ([below](#main-results)).**
+
+The Lean kernel checks all 47 proofs with [pinned dependencies](#verify). Proposition 9 uses the
+invariance principle proved in [self-similar-markov-chains](https://github.com/igor-kortchemski/self-similar-markov-chains/tree/c9b713cd69849bb387cb3d0ffbec9bbb42d782de).
+This repository proves Lemma 3 and Corollaries 3 and 4 of Bertoin (2017) for the growth-fragmentation
+of the paper. The proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`, with no
+`sorry` outside the Challenges.
+
 Links: [statements](PlanarMapsChallenge.lean) · [correspondence record](FORMALIZATION_REPORT.md) ·
 [verification](#verify).
 
@@ -40,7 +46,8 @@ Names are in the namespace `PlanarMapsGrowthFragmentations`. The statements are 
 | Propositions 3, 5–7 | [`proposition3`](PlanarMapsGrowthFragmentations/Statements/Discrete.lean), … | law of the peeling exploration; the volume and cycle martingales |
 | Proposition 9, Lemma 13 | [`proposition9`](PlanarMapsGrowthFragmentations/Statements/Scaling.lean), [`lemma13`](PlanarMapsGrowthFragmentations/Statements/Scaling.lean) | scaling limit of the locally largest cycle and, jointly, of its height up to the entrance time below $\varepsilon p$ |
 | Proposition 12 | [`proposition12`](PlanarMapsGrowthFragmentations/Statements/Scaling.lean) | the same, at heights |
-| Propositions 15, 16 | [`proposition15`](PlanarMapsGrowthFragmentations/Statements/Discrete.lean), [`proposition16`](PlanarMapsGrowthFragmentations/Statements/Discrete.lean) | the cut-off cycles are negligible |
+| Proposition 15 | [`proposition15`](PlanarMapsGrowthFragmentations/Statements/Discrete.lean) | the sum of the cubed perimeters of the lost cycles, divided by $p^3$ and maximized over heights, tends to zero in probability as $\varepsilon\to0$, uniformly in $p\ge1$ |
+| Proposition 16 | [`proposition16`](PlanarMapsGrowthFragmentations/Statements/Discrete.lean) | the largest number of inner vertices in a hole filling of the cut, divided by $p^2$, tends to zero in probability as $\varepsilon\to0$, uniformly in $p\ge1$ |
 | Corollaries 18, 19 | [`corollary18`](PlanarMapsGrowthFragmentations/Statements/Scaling.lean), [`corollary19`](PlanarMapsGrowthFragmentations/Statements/Scaling.lean) | joint convergence of the cells and of their birth heights |
 | Proposition 23, Lemma 24 | [`proposition23`](PlanarMapsGrowthFragmentations/Statements/StageB.lean), [`lemma24`](PlanarMapsGrowthFragmentations/Statements/StageB.lean) | Proposition 23 for uniform triangulations with $n$ vertices, Lemma 24 for Boltzmann monogons with at least $n$ inner vertices: the probability of a ball of radius $\varepsilon n^{1/4}$ with at most $\delta n$ vertices tends to 0 as $\delta\to0$, uniformly in $n$ |
 | Lemma 25 | [`lemma25`](PlanarMapsGrowthFragmentations/Statements/StageB.lean) | coupling of a large monogon with a Boltzmann $p$-gon that fills one of its cycles |

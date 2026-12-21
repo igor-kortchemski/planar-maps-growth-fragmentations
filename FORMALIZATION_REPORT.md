@@ -11,8 +11,9 @@ Notation is that of the paper.
   Probab. 46 (2018), no. 1, 207–260, doi:10.1214/17-AOP1183, has the same numbering.
 - **In scope:** the 27 numbered results: Theorems 1 and 2; Propositions 3, 5, 6, 7, 9, 11, 12, 15,
   16 and 23; Lemmas 10, 13, 14, 17, 20, 21, 22, 24 and 25; Corollaries 4, 8, 18, 19, 26 and 27.
-  They are proved without assuming any result cited by the paper: what the paper takes from other
-  works is proved here, or is avoided by another argument.
+  The Lean kernel checks the proofs with [pinned dependencies](README.md#verify). Proposition 9
+  uses the invariance principle proved in `self-similar-markov-chains`. This repository proves
+  Lemma 3 and Corollaries 3 and 4 of Bertoin (2017) for the growth-fragmentation of the paper.
 - **Added statements:** 20 companion statements. Some are facts that the paper uses without a
   number, such as the exact enumeration, the existence of the UIPT and of the processes, or results
   of Bertoin (2017) on the limit process. Others show that the hypotheses of the numbered results
@@ -44,7 +45,7 @@ which Challenge states the result: 1 for [PlanarMapsChallenge.lean](PlanarMapsCh
 | Lemma 13 | `lemma13` | `Scaling` | 1 | jointly with Proposition 9 and the entrance time |
 | Lemma 14 | `lemma14` | `Discrete` | 1 | F1 |
 | Proposition 15 | `proposition15` | `Discrete` | 1 | F1 |
-| Proposition 16 | `proposition16` | `Discrete` | 1 | F1 |
+| Proposition 16 | `proposition16` | `Discrete` | 1 | maximum volume of a hole filling in units of $p^2$ (F1) |
 | Lemma 17 | `lemma17` | `Scaling` | 1 | births marked (C3) |
 | Corollary 18 | `corollary18` | `Scaling` | 1 | F3 |
 | Corollary 19 | `corollary19` | `Scaling` | 1 | F3 |
@@ -181,7 +182,7 @@ those of the development, where they are proved. `PlanarMapsChallengeLimit.lean`
 covers the facts on the limit process. They are split off because one Challenge holding both would
 exceed the size limit of the Palomar registry.
 
-Checks of 20 December 2026, on commit `38023fa` (later commits change documentation only):
+The following checks ran on 20 December 2026 on commit `38023fa`. The statements and proofs are unchanged.
 
 - **Local Comparator:** `scripts/local_compare.py`, run for each configuration. The declarations of
   [comparator.json](comparator.json) (44) and of [limit/comparator.json](limit/comparator.json) (5)
