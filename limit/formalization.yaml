@@ -15,9 +15,10 @@ project:
     (x^q - 1 + q(1-x) + (1-x)^q) nu(dx) = (4 sqrt pi / 3) Gamma(q - 3/2) /
     Gamma(q - 3), with 1/Gamma(0) = 1/Gamma(-1) = 0, and kappa(q) = +infinity for q <= 3/2, so that {q > 0 :
     kappa(q) <= 0} = [2, 3] (equation (33)). The characteristic function of xi(t)
-    is exp(t Phi(lambda)) (Levy-Khinchin). For every index and speed of the cell system, every family of independent
-    copies of xi on any probability space, and 2 < q < 3, the expected sum over
-    the cells u of the q-th powers of their initial sizes is Psi(q)/kappa(q),
+    is exp(t Phi(lambda)) (Levy-Khinchin). For every self-similarity index −γ
+    with γ > 0, every speed c > 0, every family of independent copies of xi on
+    any probability space, and 2 < q < 3, the expected sum over the cells u of
+    the q-th powers of their initial sizes is Psi(q)/kappa(q),
     finite, and that of the q-th powers of their suprema is finite, so that almost
     surely the cell sizes are cube-summable at all times and X is cadlag: Lemma 3 and
     Corollary 4 of Bertoin, Markovian growth-fragmentation processes (Bernoulli,
